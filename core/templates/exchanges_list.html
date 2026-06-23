@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Мои обмены — SkillSwap{% endblock %}
+
+{% block content %}
+<div class="exchanges-container">
+    <div class="exchanges-header">
+        <h2>Мои обмены</h2>
+    </div>
+
+    {% if exchanges %}
+        <div class="exchanges-grid">
+            {% for exchange in exchanges %}
+                <a href="{% url 'exchange_detail' exchange.id %}" class="exchange-card-link">
+                    <div class="exchange-card {% if exchange.status == 'активен' %}exchange-active{% elif exchange.status == 'завершён' %}exchange-completed{% else %}exchange-pending{% endif %}">
+                        <div class="exchange-header">
+                            <h3 class="exchange-partner">
+                                {% if exchange.user1 == user %}
+                                    ↔ С {{ exchange.user2.full_name }}
+                                {% else %}
+                                    ↔ С {{ exchange.user1.full_name }}
+                                {% endif %}
+                            </h3>
+                            <span class="exchange-status">{{ exchange.get_status_display }}</span>
+                        </div>
+
+                        <div class="exchange-details">
+                            {% if exchange.proposal %}
+                                <div class="exchange-basis">
+                                    <strong>На основе предложения:</strong> 
+                                    "{{ exchange.proposal.skill_offered.name }} → {{ exchange.proposal.skill_wanted.name }}"
+                                </div>
+                            {% elif exchange.request %}
+                                <div class="exchange-basis">
+                                    <strong>На основе запроса:</strong> 
+                                    "{{ exchange.request.skill_wanted.name }} в обмен на {{ exchange.request.skill_offered.name }}"
+                                </div>
+                            {% endif %}
+
+                            <div class="exchange-meta">
+                                <div class="meta-item">
+                                    <strong>Формат:</strong> {{ exchange.get_format_display }}
+                                </div>
+                                {% if exchange.start_date %}
+                                    <div class="meta-item">
+                                        <strong>Начало:</strong> {{ exchange.start_date|date:"d.m.Y H:i" }}
+                                    </div>
+                                {% endif %}
+                                {% if exchange.end_date %}
+                                    <div class="meta-item">
+                                        <strong>Завершение:</strong> {{ exchange.end_date|date:"d.m.Y H:i" }}
+                                    </div>
+                                {% endif %}
+                                {% if exchange.location and exchange.format == 'офлайн' %}
+                                    <div class="meta-item">
+                                        <strong>Место встречи:</strong> {{ exchange.location }}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <div class="empty-icon"></div>
+            <h3>У тебя пока нет обменов</h3>
+            <p>Найди интересное предложение или создай своё, чтобы начать обмен знаниями</p>
+            <div class="empty-actions">
+                {% if user.is_authenticated %}
+                    <a href="{% url 'proposals_list' %}" class="action-btn primary">
+                        Найти предложение
+                    </a>
+                    <a href="{% url 'proposal_create' %}" class="action-btn secondary">
+                        Создать предложение
+                    </a>
+                {% else %}
+                    <a href="{% url 'login' %}?next={% url 'proposals_list' %}" class="action-btn primary">
+                        Войти для поиска
+                    </a>
+                    <a href="{% url 'login' %}?next={% url 'proposal_create' %}" class="action-btn secondary">
+                        Войти для создания
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    {% endif %}
+
+    <div class="back-link">
+        <a href="{% url 'home' %}">← Вернуться на главную</a>
+    </div>
+</div>
+
+<link rel="stylesheet" href="{% static 'css/exchanges_list.css' %}">
+{% endblock %}

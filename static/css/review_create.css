@@ -1,0 +1,101 @@
+.review-container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--button-primary);
+  text-decoration: none;
+  font-weight: 500;
+  margin-bottom: 16px;
+  transition: color 0.2s ease;
+}
+.back-link:hover { color: #4f46e5; }
+
+.review-card {
+  background: var(--card-bg);
+  border-radius: 16px;
+  padding: 32px;
+  border: 1px solid var(--card-border);
+  box-shadow: 0 8px 30px -10px rgba(0, 0, 0, 0.1);
+}
+.review-header h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-color);
+  margin-bottom: 8px;
+  text-align: center;
+}
+.review-subtitle {
+  text-align: center;
+  color: var(--muted-color);
+  font-size: 0.95rem;
+  margin-bottom: 24px;
+}
+
+.rating-wrapper {
+  display: flex;
+  justify-content: center;
+  flex-direction: row-reverse;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.rating-wrapper input[type="radio"] {
+  display: none;
+}
+.rating-wrapper label {
+  font-size: 2.5rem;
+  color: var(--card-border);
+  cursor: pointer;
+  transition: color 0.2s ease, transform 0.2s ease;
+  line-height: 1;
+}
+
+.rating-wrapper label:hover,
+.rating-wrapper label:hover ~ label,
+.rating-wrapper input:checked ~ label {
+  color: #f59e0b;
+  transform: scale(1.1);
+}
+.rating-wrapper input:checked + label {
+  color: #d97706;
+}
+.rating-label {
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--muted-color);
+  margin-bottom: 24px;
+}
+
+.review-textarea {
+  width: 100%;
+  padding: 16px;
+  border: 2px solid var(--input-border);
+  border-radius: 10px;
+  background: var(--card-bg);
+  color: var(--text-color);
+  font-family: inherit;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+  resize: vertical;
+  min-height: 100px;
+}
+.review-textarea:focus {
+  outline: none;
+  border-color: var(--input-focus);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+.review-form .btn-primary {
+  width: 100%;
+  margin-top: 24px;
+  padding: 14px;
+}
+
+@media (max-width: 480px) {
+  .review-card { padding: 24px; }
+  .rating-wrapper label { font-size: 2rem; }
+}

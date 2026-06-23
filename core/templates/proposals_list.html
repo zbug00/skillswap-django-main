@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Предложения обмена — SkillSwap{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/proposals_list.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="proposals-container">
+  <h1 class="page-title">Предложения обмена</h1>
+
+  <div class="filters-section">
+    <div class="input-wrapper">
+      <input type="text" id="searchInput" placeholder=" " autocomplete="off">
+      <label for="searchInput">Поиск по навыкам или имени...</label>
+    </div>
+
+    <div class="input-wrapper">
+      <select id="sortSelect">
+        <option value="" disabled selected></option>
+        <option value="date_desc">Новые сверху</option>
+        <option value="date_asc">Старые сверху</option>
+        <option value="rating_desc">Высокий рейтинг</option>
+      </select>
+      <label for="sortSelect">Сортировка</label>
+    </div>
+  </div>
+
+  {% if proposals %}
+    <div class="proposals-grid" id="proposalsGrid">
+      {% for proposal in proposals %}
+        {% include "components/proposal_card.html" with proposal=proposal %}
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <p>Предложений обмена пока нет.</p>
+      {% if user.is_authenticated %}
+        <a href="{% url 'proposal_create' %}" class="create-link">Создать предложение</a>
+      {% else %}
+        <a href="{% url 'login' %}?next={% url 'proposal_create' %}" class="create-link">Войти, чтобы создать предложение</a>
+      {% endif %}
+    </div>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const searchInput = document.getElementById('searchInput');
+  const sortSelect = document.getElementById('sortSelect');
+  const proposalsGrid = document.getElementById('proposalsGrid');
+
+  if (sortSelect.value) sortSelect.classList.add('has-value');
+
+  function filterAndSort() {
+    const searchTerm = searchInput.value.toLowerCase().trim();
+    const sortBy = sortSelect.value;
+
+    searchInput.classList.toggle('has-value', searchTerm !== '');
+    sortSelect.classList.toggle('has-value', sortBy !== '');
+
+    const cards = Array.from(proposalsGrid.children);
+
+    const filtered = cards.filter(card => {
+      const text = card.textContent.toLowerCase();
+      return !searchTerm || text.includes(searchTerm);
+    });
+
+    const sorted = filtered.sort((a, b) => {
+      const aDate = new Date(a.dataset.createdAt);
+      const bDate = new Date(b.dataset.createdAt);
+      const aRating = parseFloat(a.dataset.rating) || 0;
+      const bRating = parseFloat(b.dataset.rating) || 0;
+
+      if (sortBy === 'date_desc') return bDate - aDate;
+      if (sortBy === 'date_asc') return aDate - bDate;
+      if (sortBy === 'rating_desc') return bRating - aRating;
+      return 0;
+    });
+
+    proposalsGrid.innerHTML = '';
+    sorted.forEach(card => proposalsGrid.appendChild(card));
+  }
+
+  searchInput.addEventListener('input', filterAndSort);
+  sortSelect.addEventListener('change', filterAndSort);
+});
+</script>
+{% endblock %}

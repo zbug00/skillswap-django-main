@@ -1,0 +1,61 @@
+.skill-create-container {
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.skill-create-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+.skill-create-header h2 {
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: var(--text-color);
+  margin-bottom: 8px;
+  line-height: 1.2;
+  position: relative;
+}
+.skill-create-header h2::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 3px;
+  background: var(--button-primary);
+  border-radius: 3px;
+  opacity: 0.2;
+}
+
+.back-link {
+  text-align: center;
+  width: 100%;
+}
+.back-link a {
+  color: var(--button-primary);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.back-link a:hover {
+  color: #4f46e5;
+}
+
+@media (max-width: 480px) {
+  .skill-create-container {
+    padding: 10px;
+  }
+  .skill-create-header h2 {
+    font-size: 1.5rem;
+  }
+}

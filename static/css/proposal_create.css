@@ -1,0 +1,70 @@
+.proposal-create-container {
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.proposal-create-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+.proposal-create-header h2 {
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: var(--text-color);
+  margin-bottom: 8px;
+  line-height: 1.2;
+  position: relative;
+}
+.proposal-create-header h2::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 3px;
+  background: var(--button-primary);
+  border-radius: 3px;
+  opacity: 0.2;
+}
+
+.form-group {
+  margin-bottom: 20px;
+  width: 100%;
+}
+
+.back-link {
+  text-align: center;
+  width: 100%;
+}
+.back-link a {
+  color: var(--button-primary);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.back-link a:hover {
+  color: #4f46e5;
+}
+
+@media (max-width: 480px) {
+  .proposal-create-container {
+    padding: 10px;
+  }
+  .proposal-create-card {
+    padding: 24px;
+    margin: 0;
+  }
+  .proposal-create-header h2 {
+    font-size: 1.5rem;
+  }
+}

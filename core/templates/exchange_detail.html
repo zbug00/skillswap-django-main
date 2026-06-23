@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Обмен: {{ exchange.user1.full_name }} ↔ {{ exchange.user2.full_name }} — SkillSwap{% endblock %}
+
+{% block content %}
+<div class="exchanges-container">
+    <a href="{% url 'exchanges_list' %}" class="back-link">← Назад к обменам</a>
+    
+    <div class="exchanges-header">
+        <h2>Детали обмена</h2>
+    </div>
+
+    {% if messages %}
+        <div class="messages-container">
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <div class="exchange-card {% if exchange.status == 'активен' %}exchange-active{% elif exchange.status == 'завершён' %}exchange-completed{% else %}exchange-pending{% endif %}">
+
+        <div class="exchange-header">
+            <h3 class="exchange-partner">
+                {% if exchange.user1 == user %}↔ С {{ exchange.user2.full_name }}{% else %}↔ С {{ exchange.user1.full_name }}{% endif %}
+            </h3>
+            <span class="exchange-status">{{ exchange.get_status_display }}</span>
+        </div>
+
+        <div class="exchange-details">
+            {% if exchange.proposal %}
+                <div class="exchange-basis">
+                    <strong>На основе предложения:</strong> "{{ exchange.proposal.skill_offered.name }} → {{ exchange.proposal.skill_wanted.name }}"
+                </div>
+            {% elif exchange.request %}
+                <div class="exchange-basis">
+                    <strong>На основе запроса:</strong> "{{ exchange.request.skill_wanted.name }} в обмен на {{ exchange.request.skill_offered.name }}"
+                </div>
+            {% endif %}
+
+            <div class="exchange-meta">
+                <div class="meta-item"><strong>Формат:</strong> {{ exchange.get_format_display }}</div>
+                {% if exchange.start_date %}<div class="meta-item"><strong>Начало:</strong> {{ exchange.start_date|date:"d.m.Y H:i" }}</div>{% endif %}
+                {% if exchange.end_date %}<div class="meta-item"><strong>Завершение:</strong> {{ exchange.end_date|date:"d.m.Y H:i" }}</div>{% endif %}
+                {% if exchange.location and exchange.format == 'офлайн' %}<div class="meta-item"><strong>Место:</strong> {{ exchange.location }}</div>{% endif %}
+            </div>
+        </div>
+
+        <div class="chat-section">
+            <h3>Переписка</h3>
+            <div class="messages-list" id="chatContainer">
+                {% if exchange_messages %}
+                    {% for msg in exchange_messages %}
+                        <div class="message-item {% if msg.sender == user %}message-mine{% else %}message-partner{% endif %}">
+                            <div class="message-bubble">
+                                <span class="message-author">{{ msg.sender.full_name }}</span>
+                                <p>{{ msg.text|linebreaksbr }}</p>
+                                <span class="message-time">{{ msg.sent_at|date:"d.m.Y H:i" }}</span>
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="empty-chat">Сообщений пока нет. Начните диалог!</div>
+                {% endif %}
+            </div>
+
+            {% if exchange.status == 'активен' %}
+            <form method="post" action="{% url 'send_message' exchange.id %}" class="chat-form">
+                {% csrf_token %}
+                <div class="chat-input-wrapper">
+                    <textarea name="text" placeholder="Напишите сообщение..." rows="2" required></textarea>
+                    <button type="submit" class="send-btn">Отправить</button>
+                </div>
+            </form>
+            {% else %}
+                <div class="chat-disabled">Обмен завершён или отменён. Переписка закрыта.</div>
+            {% endif %}
+        </div>
+
+        <div class="exchange-actions">
+            {% if exchange.status == 'активен' %}
+                <form method="post" action="{% url 'exchange_complete' exchange.id %}" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="action-btn complete-btn">Завершить обмен</button>
+                </form>
+                <form method="post" action="{% url 'exchange_cancel' exchange.id %}" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="action-btn cancel-btn">Отменить</button>
+                </form>
+            {% elif exchange.status == 'завершён' %}
+                {% if not user_has_reviewed %}
+                    <a href="{% url 'review_create' exchange.id %}" class="action-btn review-btn">Оставить отзыв</a>
+                {% else %}
+                    <span class="reviewed-badge">Отзыв уже оставлен</span>
+                {% endif %}
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<link rel="stylesheet" href="{% static 'css/exchanges_detail.css' %}">
+{% endblock %}

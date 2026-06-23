@@ -1,0 +1,148 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Мой профиль — SkillSwap{% endblock %}
+
+{% block content %}
+<div class="profile-container">
+    <div class="profile-header">
+        <h2>Мой профиль</h2>
+    </div>
+
+    <div class="profile-grid">
+        <div class="profile-main-card">
+            <div class="profile-info">
+                <h3>Данные пользователя</h3>
+                <div class="profile-details">
+                    <div class="profile-detail">
+                        <strong>Имя:</strong>
+                        <span>{{ user.full_name }}</span>
+                    </div>
+                    <div class="profile-detail">
+                        <strong>Email:</strong>
+                        <span>{{ user.email }}</span>
+                    </div>
+                    <div class="profile-detail">
+                        <strong>Город:</strong>
+                        <span>{{ user.city|default:"не указан" }}</span>
+                    </div>
+                    <div class="profile-detail">
+                        <strong>Рейтинг:</strong>
+                        <span>{{ user.rating }}</span>
+                    </div>
+                    <div class="profile-detail">
+                        <strong>Дата регистрации:</strong>
+                        <span>{{ user.registration_date|date:"d.m.Y" }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="skills-card">
+            <div class="section-header">
+                <h3>Мои навыки</h3>
+            </div>
+            
+            {% if user_skills %}
+                <ul class="skills-list">
+                    {% for us in user_skills %}
+                        <li class="skill-item">
+                            <div class="skill-name">{{ us.skill.name }}</div>
+                            <div class="skill-meta">
+                                <span>Уровень: {{ us.skill.get_level_display }}</span>
+                                <span>Категория: {{ us.skill.category.name }}</span>
+                            </div>
+                        </li>
+                    {% endfor %}
+                </ul>
+                <div style="text-align: center; margin-top: 16px;">
+                    <a href="{% url 'skill_create' %}" class="action-link add-skill-link">
+                        Добавить навык
+                    </a>
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <p>У тебя пока нет навыков.</p>
+                    <a href="{% url 'skill_create' %}" class="action-link add-skill-link">
+                        Добавить навык
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="profile-grid">
+        <div class="profile-section">
+            <div class="section-header">
+                <h3>Мои предложения обмена</h3>
+            </div>
+            
+            {% if user_proposals %}
+                <div class="proposals-list">
+                    {% for prop in user_proposals %}
+                        <div class="proposal-item">
+                            <div class="proposal-exchange">
+                                <strong>Предлагаю:</strong> {{ prop.skill_offered.name }} → 
+                                <strong>Хочу:</strong> {{ prop.skill_wanted.name }}
+                            </div>
+                            <div class="proposal-meta">
+                                <span>Формат: {{ prop.get_format_display }}</span>
+                                <span>Создано: {{ prop.created_at|date:"d.m.Y H:i" }}</span>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <div class="proposals-footer">
+                    <a href="{% url 'proposal_create' %}" class="action-link add-skill-link">
+                        Создать предложение
+                    </a>
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <p>У тебя пока нет предложений.</p>
+                    <a href="{% url 'proposal_create' %}" class="action-link">
+                        Создать предложение
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="profile-section">
+            <div class="section-header">
+                <h3>Мои обмены</h3>
+            </div>
+            
+            {% if user_exchanges %}
+                <div class="exchanges-list">
+                    {% for exchange in user_exchanges %}
+                        <a href="{% url 'exchange_detail' exchange.id %}" class="exchange-item-link">
+                            <div class="exchange-item">
+                                <div class="exchange-header">
+                                    <div class="exchange-users">
+                                        С <strong>{{ exchange.user1.full_name }}</strong> ↔ 
+                                        <strong>{{ exchange.user2.full_name }}</strong>
+                                    </div>
+                                </div>
+                                <div class="exchange-meta">
+                                    <span>Статус: <strong>{{ exchange.get_status_display }}</strong></span>
+                                    <span>Формат: {{ exchange.get_format_display }}</span>
+                                    {% if exchange.start_date %}
+                                        <span>Начало: {{ exchange.start_date|date:"d.m.Y H:i" }}</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </a>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <p>У тебя пока нет активных обменов.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<link rel="stylesheet" href="{% static 'css/profile.css' %}">
+{% endblock %}

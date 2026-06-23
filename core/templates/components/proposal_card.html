@@ -1,0 +1,49 @@
+<div class="proposal-card"
+     data-created-at="{{ proposal.created_at|date:'c' }}"
+     data-rating="{{ proposal.user.rating }}">
+  <div class="proposal-header">
+    <div class="proposal-user">
+      {{ proposal.user.full_name }}
+    </div>
+    <div class="proposal-meta">
+      Рейтинг: {{ proposal.user.rating }}<br>
+      Создано: {{ proposal.created_at|date:"d.m.Y H:i" }}
+    </div>
+  </div>
+
+  <div class="proposal-exchange">
+    <div class="proposal-offered">
+      <div class="proposal-skill-name">{{ proposal.skill_offered.name }}</div>
+      <span class="proposal-skill-level">{{ proposal.skill_offered.get_level_display }}</span>
+    </div>
+    <div class="proposal-arrow">→</div>
+    <div class="proposal-wanted">
+      <div class="proposal-skill-name">{{ proposal.skill_wanted.name }}</div>
+      <span class="proposal-skill-level">{{ proposal.skill_wanted.get_level_display }}</span>
+    </div>
+  </div>
+
+  <div class="proposal-details">
+    <span class="proposal-format">Формат: {{ proposal.get_format_display }}</span>
+  </div>
+
+  {% if proposal.description %}
+    <div class="proposal-description">
+      {{ proposal.description }}
+    </div>
+  {% endif %}
+
+  <div class="proposal-actions">
+    {% if user.is_authenticated and proposal.user != user %}
+      <a href="{% url 'exchange_create_from_proposal' proposal.id %}" class="respond-btn">
+        Откликнуться
+      </a>
+    {% elif user.is_authenticated and proposal.user == user %}
+      <span class="own-proposal">(это ваше предложение)</span>
+    {% else %}
+      <a href="{% url 'login' %}?next={{ request.path }}" class="login-btn">
+        Войти, чтобы откликнуться
+      </a>
+    {% endif %}
+  </div>
+</div>

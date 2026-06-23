@@ -1,0 +1,109 @@
+.site-footer {
+  background: var(--card-bg);
+  border-top: 1px solid var(--card-border);
+  padding: 30px 0 24px;
+  margin-top: auto;
+  width: 100%;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 32px;
+}
+
+.footer-brand {
+  flex: 1 1 300px;
+}
+.footer-logo {
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: var(--text-color);
+  margin: 0 0 8px;
+  text-decoration: none;
+  display: block;
+}
+.footer-brand p {
+  color: var(--muted-color);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+}
+.footer-nav h4 {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-color);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0 0 10px;
+  opacity: 0.8;
+}
+.footer-nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer-link {
+  color: var(--muted-color);
+  text-decoration: none;
+  font-size: 0.875rem;
+  position: relative;
+  transition: color 0.2s ease;
+  line-height: 1.4;
+}
+.footer-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--button-primary);
+  transition: width 0.2s ease;
+}
+.footer-link:hover {
+  color: var(--button-primary);
+}
+.footer-link:hover::after {
+  width: 100%;
+}
+
+.footer-bottom {
+  max-width: 1200px;
+  margin: 32px auto 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--card-border);
+  text-align: center;
+  color: var(--muted-color);
+  font-size: 0.8125rem;
+  opacity: 0.8;
+}
+
+@media (max-width: 768px) {
+  .site-footer { padding: 32px 0 20px; }
+  .footer-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 24px;
+  }
+  .footer-nav { flex-direction: column; align-items: center; gap: 20px; }
+  .footer-nav ul { align-items: center; }
+  .footer-bottom { margin-top: 24px; padding-top: 20px; }
+}

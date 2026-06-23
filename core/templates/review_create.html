@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Отзыв для {{ partner.full_name }} — SkillSwap{% endblock %}
+
+{% block content %}
+<div class="review-container">
+    <a href="{% url 'exchange_detail' exchange.id %}" class="back-link">← Назад к обмену</a>
+    
+    <div class="review-card">
+        <div class="review-header">
+            <h2>Отзыв для {{ partner.full_name }}</h2>
+            <p class="review-subtitle">Ваша оценка поможет другим пользователям выбрать надёжного партнёра.</p>
+        </div>
+
+        <form method="post" class="review-form">
+            {% csrf_token %}
+
+            <div class="rating-wrapper">
+                <input type="radio" id="star5" name="rating" value="5" required />
+                <label for="star5" title="5 звёзд">★</label>
+                
+                <input type="radio" id="star4" name="rating" value="4" />
+                <label for="star4" title="4 звезды">★</label>
+                
+                <input type="radio" id="star3" name="rating" value="3" />
+                <label for="star3" title="3 звезды">★</label>
+                
+                <input type="radio" id="star2" name="rating" value="2" />
+                <label for="star2" title="2 звезды">★</label>
+                
+                <input type="radio" id="star1" name="rating" value="1" />
+                <label for="star1" title="1 звезда">★</label>
+            </div>
+            <div class="rating-label">Ваша оценка</div>
+
+            <div class="input-wrapper mt-4">
+                {{ form.text }}
+                <label for="id_text">Комментарий (необязательно)</label>
+            </div>
+
+            {% if form.errors %}
+                <div class="error-message show">Пожалуйста, выберите оценку.</div>
+            {% endif %}
+
+            <button type="submit" class="btn btn-primary">
+                <span class="btn-text">Опубликовать отзыв</span>
+            </button>
+        </form>
+    </div>
+</div>
+
+<link rel="stylesheet" href="{% static 'css/review_create.css' %}">
+{% endblock %}

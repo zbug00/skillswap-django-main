@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Главная — SkillSwap{% endblock %}
+
+{% block content %}
+<div class="home-container">
+    <div class="home-header">
+        <h2>Добро пожаловать на SkillSwap!</h2>
+        <p>Здесь ты можешь обмениваться навыками без денег — учись, делись, меняйся.</p>
+    </div>
+
+    {% url 'skills_list' as skills_url %}
+    {% url 'proposal_create' as create_proposal_url %}
+    {% url 'exchanges_list' as exchanges_url %}
+
+    <div class="features-grid">
+        {% include "components/feature_card.html" with title="Учись" text="Найди того, кто научит тебя новому навыку." sub_info="Посмотреть навыки" link_url=skills_url %}
+        
+        {% if user.is_authenticated %}
+            {% include "components/feature_card.html" with title="Делись" text="Предложи свой навык другим — получи что-то взамен." sub_info="Создать предложение" link_url=create_proposal_url %}
+            {% include "components/feature_card.html" with title="Меняйся" text="Обменивайтесь знаниями — развивайтесь вместе." sub_info="Мои обмены" link_url=exchanges_url %}
+        {% else %}
+            {% include "components/feature_card.html" with title="Делись" text="Предложи свой навык другим — получи что-то взамен." sub_info="Создать предложение" link_url="/login?next=/proposal/create/" %}
+            {% include "components/feature_card.html" with title="Меняйся" text="Обменивайтесь знаниями — развивайтесь вместе." sub_info="Мои обмены" link_url="/login?next=/exchanges/" %}
+        {% endif %}
+    </div>
+</div>
+
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+<link rel="stylesheet" href="{% static 'css/components/feature_card.css' %}">
+{% endblock %}

@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}SkillSwap{% endblock %}</title>
+
+  <link rel="stylesheet" href="{% static 'css/base.css' %}">
+
+  <link rel="stylesheet" href="{% static 'css/components/global/header.css' %}">
+   <link rel="stylesheet" href="{% static 'css/components/global/footer.css' %}">
+
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <header class="site-header">
+    <div class="header-container">
+        {% include "components/global/header.html" %}
+    </div>
+    </header>
+  
+  <main class="main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% include "components/global/footer.html" %}
+  <script src="{% static 'js/theme.js' %}"></script>
+  <script src="{% static 'js/global/header.js' %}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

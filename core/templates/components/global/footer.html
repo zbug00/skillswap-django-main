@@ -1,0 +1,29 @@
+<footer class="site-footer">
+  <div class="footer-container">
+    <div class="footer-brand">
+      <a href="{% url 'home' %}" class="footer-logo">SkillSwap</a>
+      <p>Платформа для прямого обмена знаниями и навыками. Учитесь, делитесь, развивайтесь.</p>
+    </div>
+    
+    <div class="footer-nav">
+      <div>
+        <h4>Навигация</h4>
+        <ul>
+          <li><a href="{% url 'skills_list' %}" class="footer-link">Навыки</a></li>
+          <li><a href="{% url 'proposals_list' %}" class="footer-link">Предложения</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Информация</h4>
+        <ul>
+          <li><a href="{% url 'about' %}" class="footer-link">О проекте</a></li>
+          <li><a href="{% url 'contacts' %}" class="footer-link">Контакты</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  
+  <div class="footer-bottom">
+    &copy; 2025 SkillSwap — Учись. Делись. Меняйся.
+  </div>
+</footer>

@@ -1,0 +1,25 @@
+<a href="{% url 'home' %}" class="logo">SkillSwap</a>
+
+<button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Меню">☰</button>
+
+<ul id="navMenu" class="nav-menu">
+  <li><a href="{% url 'home' %}" class="nav-link">Главная</a></li>
+  <li><a href="{% url 'skills_list' %}" class="nav-link">Навыки</a></li>
+  <li><a href="{% url 'proposals_list' %}" class="nav-link">Предложения</a></li>
+  
+  {% if user.is_authenticated %}
+  <li><a href="{% url 'exchanges_list' %}" class="nav-link">Мои обмены</a></li>
+  <li><a href="{% url 'profile' %}" class="nav-link">Профиль</a></li>
+    <li>
+      <form method="post" action="{% url 'logout' %}" class="logout-form">
+        {% csrf_token %}
+        <button type="submit" class="logout-btn">Выйти</button>
+      </form>
+    </li>
+  {% else %}
+    <li><a href="{% url 'login' %}" class="auth-link">Войти</a></li>
+  {% endif %}
+      <li>
+      <button id="themeToggle" class="theme-toggle-btn" aria-label="Переключить тему">☀️</button>
+    </li>
+</ul>

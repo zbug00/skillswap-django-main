@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Создать предложение — SkillSwap{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'css/proposal_create.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="proposal-create-container">
+  <div class="proposal-create-card">
+    <div class="proposal-create-header">
+      <h2>Создать предложение обмена</h2>
+    </div>
+
+    {% if messages %}
+      {% for message in messages %}
+        <div class="alert alert-success">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+
+    {% if form.non_field_errors %}
+      <div class="alert alert-error">
+        {% for error in form.non_field_errors %}
+          {{ error }}
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <form id="proposalCreateForm" method="post">
+      {% csrf_token %}
+
+      <div class="form-group">
+        <div class="input-wrapper">
+          {{ form.skill_offered }}
+          <label for="{{ form.skill_offered.id_for_label }}">Навык, который вы предлагаете</label>
+          {% if form.skill_offered.errors %}
+            <span class="error-message show">{{ form.skill_offered.errors }}</span>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="form-group">
+        <div class="input-wrapper">
+          {{ form.skill_wanted }}
+          <label for="{{ form.skill_wanted.id_for_label }}">Навык, который хотите получить</label>
+          {% if form.skill_wanted.errors %}
+            <span class="error-message show">{{ form.skill_wanted.errors }}</span>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="form-group">
+        <div class="input-wrapper">
+          {{ form.format }}
+          <label for="{{ form.format.id_for_label }}">Формат занятий</label>
+          {% if form.format.errors %}
+            <span class="error-message show">{{ form.format.errors }}</span>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="form-group">
+        <div class="input-wrapper">
+          {{ form.deadlines }}
+          <label for="{{ form.deadlines.id_for_label }}">Сроки (необязательно)</label>
+          {% if form.deadlines.errors %}
+            <span class="error-message show">{{ form.deadlines.errors }}</span>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="form-group">
+        <div class="input-wrapper">
+          {{ form.description }}
+          <label for="{{ form.description.id_for_label }}">Дополнительное описание</label>
+          {% if form.description.errors %}
+            <span class="error-message show">{{ form.description.errors }}</span>
+          {% endif %}
+        </div>
+      </div>
+
+      <button type="submit" class="proposal-create-btn">
+        <span class="btn-text">Создать предложение</span>
+        <span class="btn-loader"></span>
+      </button>
+    </form>
+
+    <div class="back-link">
+      <a href="{% url 'proposals_list' %}">← Назад к списку</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+  <script src="{% static 'js/proposal_create.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}О проекте — SkillSwap{% endblock %}
+
+{% block content %}
+<div class="main-content">
+  <div class="page-header text-center mb-4">
+    <h1 class="page-title">О проекте SkillSwap</h1>
+    <p class="page-subtitle">Платформа, где знания — это валюта</p>
+  </div>
+
+  <div class="about-grid">
+    <div class="about-section skill-card">
+      <h2 class="about-heading">Миссия</h2>
+      <p class="about-text">
+        В современном мире доступ к качественному образованию часто ограничен финансовыми барьерами. 
+        Мы создали <strong>SkillSwap</strong>, чтобы демократизировать обучение. Наша цель — дать каждому 
+        возможность обменяться навыками напрямую, без посредников и денежных транзакций.
+      </p>
+    </div>
+
+    <div class="about-section skill-card">
+      <h2 class="about-heading">Как это работает?</h2>
+      <ul class="about-list">
+        <li><strong>Профиль:</strong> Вы регистрируетесь и добавляете навыки, которыми владеете.</li>
+        <li><strong>Поиск:</strong> Находите людей с навыками, которые нужны вам.</li>
+        <li><strong>Бартер:</strong> Предлагаете обмен (например, «Английский» на «Photoshop»).</li>
+        <li><strong>Результат:</strong> Получаете новые знания и развиваете сообщество.</li>
+      </ul>
+    </div>
+
+    <div class="about-section skill-card">
+      <h2 class="about-heading">Безопасность и Доверие</h2>
+      <p class="about-text">
+        Мы понимаем, что обмен с незнакомцами требует доверия. Поэтому в SkillSwap реализована 
+        система двусторонних отзывов и рейтингов. Вы всегда видите репутацию партнёра перед тем, 
+        как согласиться на обмен.
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+  .page-title { font-size: 2.25rem; font-weight: 700; color: var(--text-color); margin-bottom: 0.5rem; }
+  .page-subtitle { font-size: 1.125rem; color: var(--muted-color); max-width: 600px; margin: 0 auto; }
+  
+  .about-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  
+  .about-heading { font-size: 1.25rem; font-weight: 600; color: var(--text-color); margin-bottom: 12px; }
+  .about-text { color: var(--muted-color); line-height: 1.6; margin: 0; }
+  
+  .about-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    color: var(--text-color);
+  }
+  .about-list li { margin-bottom: 12px; line-height: 1.5; }
+</style>
+{% endblock %}
